@@ -110,11 +110,9 @@ export function MemoryCard({ card, onClick, disabled, colorClass }: MemoryCardPr
             <GlyphGrid glyphs={glyphs} />
           ) : (
             <span
-              className={cn(
-                "font-bold text-center",
-                "leading-tight break-words",
-                card.value.length <= 4 ? "text-4xl sm:text-5xl md:text-6xl" : "text-lg sm:text-xl md:text-2xl"
-              )}
+              className="font-bold text-center leading-tight whitespace-nowrap"
+              // sized to the card (container units), so »6+12« or »fjorton« never runs into the next card
+              style={{ fontSize: `min(${(190 / Math.max(2, [...card.value].length)).toFixed(1)}cqw, 70cqh)` }}
             >
               {card.value}
             </span>
